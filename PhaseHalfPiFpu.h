@@ -3,6 +3,11 @@
         PhaseHalfPiFpu.h
         Author: Laurent de Soras, 2020
 
+From the input signal, generates two signals with a pi/2 phase shift.
+
+Template parameters:
+	- NC: number of coefficients, > 0
+
 --- Legal stuff ---
 
 This program is free software. It comes without any warranty, to

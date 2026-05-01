@@ -44,15 +44,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int	Downsampler2xSseOld <NC>::_nbr_chn;
-template <int NC>
-constexpr int	Downsampler2xSseOld <NC>::NBR_COEFS;
-template <int NC>
-constexpr double	Downsampler2xSseOld <NC>::_delay;
-
-
-
 /*
 ==============================================================================
 Name: ctor
@@ -303,15 +294,6 @@ void	Downsampler2xSseOld <NC>::clear_buffers () noexcept
 
 
 /*\\\ PRIVATE \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC>
-constexpr int	Downsampler2xSseOld <NC>::_stage_width;
-template <int NC>
-constexpr int	Downsampler2xSseOld <NC>::_nbr_stages;
-template <int NC>
-constexpr int	Downsampler2xSseOld <NC>::_coef_shift;
 
 
 

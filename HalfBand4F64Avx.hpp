@@ -37,15 +37,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int 	HalfBand4F64Avx <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	HalfBand4F64Avx <NC>::NBR_COEFS;
-template <int NC>
-constexpr double	HalfBand4F64Avx <NC>::_delay;
-
-
-
 /*
 ==============================================================================
 Name: ctor
@@ -293,11 +284,6 @@ void	HalfBand4F64Avx <NC>::clear_buffers () noexcept
 
 
 /*\\\ PRIVATE \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC>
-constexpr int	HalfBand4F64Avx <NC>::_nbr_phases;
 
 
 

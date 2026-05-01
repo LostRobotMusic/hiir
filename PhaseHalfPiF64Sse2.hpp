@@ -37,15 +37,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int 	PhaseHalfPiF64Sse2 <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	PhaseHalfPiF64Sse2 <NC>::NBR_COEFS;
-template <int NC>
-constexpr double	PhaseHalfPiF64Sse2 <NC>::_delay;
-
-
-
 /*
 ==============================================================================
 Name: ctor
@@ -237,15 +228,6 @@ void	PhaseHalfPiF64Sse2 <NC>::clear_buffers () noexcept
 
 
 /*\\\ PRIVATE \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC>
-constexpr int	PhaseHalfPiF64Sse2 <NC>::_stage_width;
-template <int NC>
-constexpr int	PhaseHalfPiF64Sse2 <NC>::_nbr_stages;
-template <int NC>
-constexpr int	PhaseHalfPiF64Sse2 <NC>::_nbr_phases;
 
 
 

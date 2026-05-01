@@ -96,7 +96,8 @@ private:
 	// Stage 0 contains only input memory
 	typedef std::array <StageDataSse, _nbr_stages + 1> Filter;
 
-	Filter         _filter;		// Should be the first member (thus easier to align)
+	// Should be the first member (thus easier to align)
+	Filter         _filter;
 
 
 

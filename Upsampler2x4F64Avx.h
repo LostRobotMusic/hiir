@@ -4,8 +4,8 @@
         Port of Upsampler2x4Sse.h from float to double by Dario Mambro
         Upsampler2x4Sse.h by Laurent de Soras, 2015
 
-Upsamples vectors of 4 double by a factor 2 the input signal, using the AVX
-instruction set.
+Upsamples the input signal by a factor 2, using the AVX instruction set.
+Works on vectors of 4 double.
 
 This object must be aligned on a 32-byte boundary!
 
@@ -27,10 +27,6 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 #pragma once
 #if ! defined (hiir_Upsampler2x4F64Avx_HEADER_INCLUDED)
 #define hiir_Upsampler2x4F64Avx_HEADER_INCLUDED
-
-#if defined (_MSC_VER)
-	#pragma warning (4 : 4250)
-#endif
 
 
 
@@ -93,9 +89,11 @@ protected:
 
 private:
 
-	typedef std::array <StageDataF64Avx, NBR_COEFS + 2> Filter;   // Stages 0 and 1 contain only input memories
+	// Stages 0 and 1 contain only input memories
+	typedef std::array <StageDataF64Avx, NBR_COEFS + 2> Filter;
 
-	Filter         _filter; // Should be the first member (thus easier to align)
+	// Should be the first member (thus easier to align)
+	Filter         _filter;
 
 
 

@@ -3,6 +3,11 @@
         HalfBandF64Fpu.h
         Author: Laurent de Soras, 2021
 
+Half-band filter, low-pass or high-pass.
+
+Template parameters:
+	- NC: number of coefficients, > 0
+
 --- Legal stuff ---
 
 This program is free software. It comes without any warranty, to

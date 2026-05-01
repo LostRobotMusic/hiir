@@ -36,8 +36,8 @@ class StageDataTpl
 
 public:
 
-   DT             _coef { 0.f };  // a_{n-2}
-   DT             _mem  { 0.f };  // y of the stage
+	DT             _coef { DT (0) };  // a_{n-2}
+	DT             _mem  { DT (0) };  // y of the stage
 
 }; // class StageDataTpl
 

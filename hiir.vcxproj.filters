@@ -248,6 +248,27 @@
     <ClInclude Include="test\TestDelay.hpp">
       <Filter>test</Filter>
     </ClInclude>
+    <ClInclude Include="Downsampler2x2F64Neon.h" />
+    <ClInclude Include="Downsampler2x2F64Neon.hpp" />
+    <ClInclude Include="Downsampler2xF64Neon.h" />
+    <ClInclude Include="Downsampler2xF64Neon.hpp" />
+    <ClInclude Include="HalfBand2F64Neon.h" />
+    <ClInclude Include="HalfBand2F64Neon.hpp" />
+    <ClInclude Include="HalfBandF64Neon.h" />
+    <ClInclude Include="HalfBandF64Neon.hpp" />
+    <ClInclude Include="PhaseHalfPi2F64Neon.h" />
+    <ClInclude Include="PhaseHalfPi2F64Neon.hpp" />
+    <ClInclude Include="PhaseHalfPiF64Neon.h" />
+    <ClInclude Include="PhaseHalfPiF64Neon.hpp" />
+    <ClInclude Include="StageDataF64Neon.h" />
+    <ClInclude Include="StageProc2F64Neon.h" />
+    <ClInclude Include="StageProc2F64Neon.hpp" />
+    <ClInclude Include="StageProcF64Neon.h" />
+    <ClInclude Include="StageProcF64Neon.hpp" />
+    <ClInclude Include="Upsampler2x2F64Neon.h" />
+    <ClInclude Include="Upsampler2x2F64Neon.hpp" />
+    <ClInclude Include="Upsampler2xF64Neon.h" />
+    <ClInclude Include="Upsampler2xF64Neon.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="PolyphaseIir2Designer.cpp" />

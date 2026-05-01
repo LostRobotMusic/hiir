@@ -3,6 +3,14 @@
         Upsampler2xF64Sse2.h
         Author: Laurent de Soras, 2020
 
+Upsamples by a factor 2 the input signal, using SSE2 instruction set.
+Works on vectors of 2 double.
+
+This object must be aligned on a 16-byte boundary!
+
+Template parameters:
+	- NC: number of coefficients, > 0
+
 --- Legal stuff ---
 
 This program is free software. It comes without any warranty, to
@@ -55,6 +63,7 @@ public:
 	               Upsampler2xF64Sse2 () noexcept;
 	               Upsampler2xF64Sse2 (const Upsampler2xF64Sse2 <NC> &other) = default;
 	               Upsampler2xF64Sse2 (Upsampler2xF64Sse2 <NC> &&other)      = default;
+	               ~Upsampler2xF64Sse2 ()                            = default;
 
 	Upsampler2xF64Sse2 <NC> &
 	               operator = (const Upsampler2xF64Sse2 <NC> &other) = default;
@@ -91,7 +100,8 @@ private:
 	hiir_FORCEINLINE long
 	               process_block_double (double out_ptr [], const double in_ptr [], long nbr_spl) noexcept;
 
-	Filter         _filter;    // Should be the first member (thus easier to align)
+	// Should be the first member (thus easier to align)
+	Filter         _filter;
 
 
 

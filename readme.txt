@@ -1,11 +1,11 @@
 ﻿==============================================================================
 
         hiir
-        Version 1.33
+        Version 1.50
 
         An oversampling and Hilbert transform library in C++
 
-        By Laurent de Soras, 2005-2020
+        By Laurent de Soras, 2005-2024
         Some AVX and SSE2 code by Dario Mambro, 2019
 
 ==============================================================================
@@ -39,7 +39,8 @@ hiir is a DSP (digital signal processing) library in C++, with two purposes:
 
     – Changing the sampling rate of a signal by a factor two, in both
 directions (upsampling and downsampling).
-    – Obtaining two signals with a pi/2 phase difference (Hilbert transform)
+    – Obtaining two signals with a pi/2 phase difference (similar to a Hilbert
+transform).
 
 These distinct operations are actually sharing the same filter design method
 and processing kernel, that is why they are included in the same package. The
@@ -54,7 +55,7 @@ AVX, AVX512F and NEON instruction sets are supported, as well as the classic
 and portable FPU implementation.
 
 Source code may be downloaded from this webpage:
-http://ldesoras.free.fr/prod.html#src_hiir
+https://ldesoras.fr/prod.html#src_hiir
 
 
 
@@ -122,12 +123,15 @@ The library processes only 32-bit and 64-bit floating point data.
 hiir is intended to be portable, but has some architecture-dependant pieces of
 code. So far, it has been built and tested on:
 
-    – MS Windows (x86, x64) / MS Visual C++ 2019 (FPU/SSEx/AVX/3DNow)
-    – MS Windows (x86, x64) / GCC 11.2.0 (FPU/SSEx/AVX only) on MSYS 2
-    – MS Windows (x86, x64) / Clang 13.0.0 (FPU/SSEx/AVX only) on MSYS 2
+    – MS Windows (x86, x64) / MS Visual C++ 2022 (FPU/SSEx/AVX)
+    – MS Windows (x86, x64) / GCC 14.1.0 (FPU/SSEx/AVX only) on MSYS 2
+    – MS Windows (x86, x64) / Clang 18.1.8 (FPU/SSEx/AVX only) on MSYS 2
     – MacOS 10.5 (x86, x64) / GCC 4 (FPU/SSE only, old HIIR version)
-    – Linux (ARM32, ARM64) / GCC 8.3.0 (FPU/NEON)
-    – Linux (ARM32, ARM64) / Clang 13.0.0 (FPU/NEON)
+    – Linux (ARM32, ARM64) / GCC 12.2.0 (FPU/NEON)
+    – Linux (ARM32, ARM64) / Clang 18.1.8 (FPU/NEON)
+
+The support fo 3DNow! is considered obsolete and has not been tested for a
+long time.
 
 If you happen to have another system and tweak it to make it run successfully,
 pleeeeease send me your modification so I can include it to the main
@@ -200,11 +204,11 @@ mode. For example, the command line to compile the test bench on GCC or
 Clang for an x86 hardware would look like:
 
 Debug mode:
-g++ -std=c++11 -mavx512f -I. -o ./hiir_debug.exe -g3 -O0 hiir/*.cpp hiir/test/*.cpp
+g++ -std=c++17 -mavx512f -I. -o ./hiir_debug.exe -g3 -O0 hiir/*.cpp hiir/test/*.cpp
 clang++ -std=c++11 -mavx512f -I. -o ./hiir_debug.exe -g3 -O0 hiir/*.cpp hiir/test/*.cpp
 
 Release mode:
-g++ -std=c++11 -mavx512f -I. -o ./hiir_release.exe -DNDEBUG -O3 hiir/*.cpp hiir/test/*.cpp
+g++ -std=c++17 -mavx512f -I. -o ./hiir_release.exe -DNDEBUG -O3 hiir/*.cpp hiir/test/*.cpp
 clang++ -std=c++11 -mavx512f -I. -o ./hiir_release.exe -DNDEBUG -O3 hiir/*.cpp hiir/test/*.cpp
 
 The “-mavx512f” option enables the compilation of the Intel intrinsics. If you
@@ -225,13 +229,16 @@ attribute, but there is not guarantee it will always work.
 Ref: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=54412
 
     – AVX-512 may produce assembler errors. Use the following as a workaround:
-“-fno-asynchronous-unwind-tables -fno-exception”. This issue should be fixed
-on the most recent compiler versions.
+“-fno-asynchronous-unwind-tables -fno-exception”. This issue has been fixed in
+2020 and shouldn’t affect recent compiler versions.
 Ref: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65782
 
 The included test bench checks roughly the accuracy of the filters. It also
 tests the speed of every available function. Therefore, implementing a new
 instruction set should be facilitated.
+
+Note that on the ARM side, F64Neon (double) classes are available only in
+64-bit mode (Aarch64).
 
 If you want to compile and run the test bench, please first edit the
 test/conf.h file, in order to select the instruction sets available for your
@@ -304,7 +311,7 @@ integer, so optimal phase compensation can be achieved with a naive delay
 on the original signal.
 
 Please also note that some implementations may have a delay relative to the
-theoretical formula. The Downsampler2x classes even have a negative delay
+theoretical formula. The Downsampler2x* classes even have a negative delay
 (advance) because the output samples are time-located on each second sample
 of the input stream.
 
@@ -313,10 +320,21 @@ samples introduced by the implementation, relative to the highest rate if the
 input and output rates are different. This delay must be added to the theore-
 tical filter delay given by the PolyphaseIir2Designer functions.
 
+Coefficients from oversampling.txt are available as headers in the hiir/coef
+folder. Pass _coef_list.data () to the set_coefs () function. Main filter
+characteristics are also coded as constants so you can retrieve them easily
+when writing templates around hiir classes.
+
 
 
 7. History
 ----------
+
+v1.50 (2024-08-09)
+    – Requires at least C++17
+    – Added Aarch64 NEON implementation for 64-bit float (double)
+    – Added headers with precalculated oversampling coefficients
+    – Fixed channel swap in PhaseHalfPiSse::process_sample()
 
 v1.40 (2021-12-24)
     – Added HalfBand classes for full-rate half-band filtering
@@ -373,5 +391,5 @@ v1.00 (2005-03-29)
 Please address any comment, bug report or flame to:
 
 Laurent de Soras
-http://ldesoras.free.fr
+https://ldesoras.fr
 

@@ -3,7 +3,7 @@
         Downsampler2xSse.h
         Author: Laurent de Soras, 2020
 
-Downsamples by a factor 2 the input signal, using SSE instruction set.
+Downsamples the input signal by a factor 2, using SSE instruction set.
 
 This object must be aligned on a 16-byte boundary!
 
@@ -62,6 +62,7 @@ public:
 	               Downsampler2xSse () noexcept;
 	               Downsampler2xSse (const Downsampler2xSse <NC> &other) = default;
 	               Downsampler2xSse (Downsampler2xSse <NC> &&other)      = default;
+	               ~Downsampler2xSse ()                            = default;
 
 	Downsampler2xSse <NC> &
 	               operator = (const Downsampler2xSse <NC> &other) = default;
@@ -109,7 +110,8 @@ private:
 	// Stage 0 contains only input memory
 	typedef std::array <StageDataSse, _nbr_stages + 1> Filter;
 
-	Filter         _filter;		// Should be the first member (thus easier to align)
+	// Should be the first member (thus easier to align)
+	Filter         _filter;
 
 
 

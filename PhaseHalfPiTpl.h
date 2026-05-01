@@ -3,8 +3,7 @@
         PhaseHalfPiTpl.h
         Author: Laurent de Soras, 2005
 
-From the input signal, generates two signals with a pi/2 phase shift, using
-FPU.
+From the input signal, generates two signals with a pi/2 phase shift.
 
 Template parameters:
 
@@ -37,13 +36,9 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 
 
 
+#pragma once
 #if ! defined (hiir_PhaseHalfPiTpl_HEADER_INCLUDED)
 #define hiir_PhaseHalfPiTpl_HEADER_INCLUDED
-
-#if defined (_MSC_VER)
-	#pragma once
-	#pragma warning (4 : 4250) // "Inherits via dominance."
-#endif
 
 
 

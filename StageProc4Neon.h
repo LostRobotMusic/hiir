@@ -22,15 +22,13 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 #if ! defined (hiir_StageProc4Neon_HEADER_INCLUDED)
 #define hiir_StageProc4Neon_HEADER_INCLUDED
 
-#if defined (_MSC_VER)
-	#pragma warning (4 : 4250)
-#endif
-
 
 
 /*\\\ INCLUDE FILES \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
 
 #include "hiir/def.h"
+
+#include <arm_neon.h>
 
 
 

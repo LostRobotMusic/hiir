@@ -18,13 +18,9 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 
 
 
+#pragma once
 #if ! defined (hiir_StageProc16Avx512_HEADER_INCLUDED)
 #define hiir_StageProc16Avx512_HEADER_INCLUDED
-
-#if defined (_MSC_VER)
-	#pragma once
-	#pragma warning (4 : 4250) // "Inherits via dominance."
-#endif
 
 
 
@@ -33,6 +29,7 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 #include "hiir/def.h"
 
 #include <immintrin.h>
+
 
 
 namespace hiir

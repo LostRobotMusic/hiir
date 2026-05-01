@@ -105,7 +105,8 @@ private:
 	static constexpr int _nbr_phases  = 2;
 	static constexpr int _coef_shift  = ((NBR_COEFS & 1) * 2) ^ 3;
 
-	typedef std::array <StageDataNeonV4, _nbr_stages + 1> Filter;  // Stage 0 contains only input memory
+	// Stage 0 contains only input memory
+	typedef std::array <StageDataNeonV4, _nbr_stages + 1> Filter;
 	typedef std::array <Filter, _nbr_phases> FilterBiPhase;
 
 	inline void    set_single_coef (int index, double coef) noexcept;
@@ -123,7 +124,9 @@ private:
 	hiir_FORCEINLINE static void
 	               bypass (float *, float32x4_t, float32x4_t, float32x4_t) noexcept {}
 
-	FilterBiPhase  _filter;    // Should be the first member (thus easier to align)
+	// Should be the first member (thus easier to align)
+	FilterBiPhase  _filter;
+
 	float          _prev;
 	int            _phase;     // 0 or 1
 

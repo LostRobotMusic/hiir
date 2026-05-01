@@ -3,7 +3,7 @@
         HalfBand8F64Avx512.h
         Author: Laurent de Soras, 2021
 
-Half-band filter, low-pass or high-pass, using AVX instruction set.
+Half-band filter, low-pass or high-pass, using AVX-512 instruction set.
 Works on vectors of 8 double.
 
 This object must be aligned on a 64-byte boundary!
@@ -100,7 +100,8 @@ private:
 
 	static constexpr int _nbr_phases = 2;
 
-	typedef std::array <StageDataF64Avx512, NBR_COEFS + 2> Filter;   // Stages 0 and 1 contain only input memories
+	// Stages 0 and 1 contain only input memories
+	typedef std::array <StageDataF64Avx512, NBR_COEFS + 2> Filter;
 
 	typedef	std::array <Filter, _nbr_phases>	FilterBiPhase;
 

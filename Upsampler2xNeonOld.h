@@ -29,15 +29,13 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 #if ! defined (hiir_Upsampler2xNeonOld_HEADER_INCLUDED)
 #define hiir_Upsampler2xNeonOld_HEADER_INCLUDED
 
-#if defined (_MSC_VER)
-	#pragma warning (4 : 4250)
-#endif
-
 
 
 /*\\\ INCLUDE FILES \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
 
 #include "hiir/StageDataNeonV4.h"
+
+#include <arm_neon.h>
 
 #include <array>
 

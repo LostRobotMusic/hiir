@@ -51,15 +51,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int 	PhaseHalfPi3dnow <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	PhaseHalfPi3dnow <NC>::NBR_COEFS;
-template <int NC>
-constexpr double	PhaseHalfPi3dnow <NC>::_delay;
-
-
-
 /*
 ==============================================================================
 Name: ctor
@@ -189,7 +180,7 @@ Throws: Nothing
 
 #if defined (_MSC_VER)
 #pragma warning (push)
-#pragma warning (4 : 4731 4748)
+#pragma warning (disable : 4731 4748)
 #endif
 
 template <int NC>
@@ -310,15 +301,6 @@ void	PhaseHalfPi3dnow <NC>::clear_buffers () noexcept
 
 
 /*\\\ PRIVATE \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC>
-constexpr int	PhaseHalfPi3dnow <NC>::_stage_width;
-template <int NC>
-constexpr int	PhaseHalfPi3dnow <NC>::_nbr_stages;
-template <int NC>
-constexpr int	PhaseHalfPi3dnow <NC>::_nbr_phases;
 
 
 

@@ -3,7 +3,7 @@
         Downsampler2xTpl.h
         Author: Laurent de Soras, 2005
 
-Downsamples by a factor 2 the input signal, using FPU.
+Downsamples the input signal by a factor 2.
 
 Template parameters:
 
@@ -36,13 +36,9 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 
 
 
+#pragma once
 #if ! defined (hiir_Downsampler2xTpl_HEADER_INCLUDED)
 #define hiir_Downsampler2xTpl_HEADER_INCLUDED
-
-#if defined (_MSC_VER)
-	#pragma once
-	#pragma warning (4 : 4250) // "Inherits via dominance."
-#endif
 
 
 

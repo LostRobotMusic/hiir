@@ -40,15 +40,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int 	Downsampler2xNeon <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	Downsampler2xNeon <NC>::NBR_COEFS;
-template <int NC>
-constexpr double	Downsampler2xNeon <NC>::_delay;
-
-
-
 /*
 ==============================================================================
 Name: ctor
@@ -282,18 +273,9 @@ void	Downsampler2xNeon <NC>::clear_buffers () noexcept
 
 
 template <int NC>
-constexpr int	Downsampler2xNeon <NC>::_stage_width;
-template <int NC>
-constexpr int	Downsampler2xNeon <NC>::_nbr_stages;
-
-
-
-template <int NC>
 template <typename FL, typename FH>
 long	Downsampler2xNeon <NC>::process_block_quad (float out_l_ptr [], float out_h_ptr [], const float in_ptr [], long nbr_spl, FL fnc_l, FH fnc_h) noexcept
 {
-	assert (_phase == 0);
-
 	const auto     half = vdupq_n_f32 (0.5f);
 
 	const long     n4   = nbr_spl & ~(4-1);

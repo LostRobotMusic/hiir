@@ -9,8 +9,6 @@ Template parameters:
 
 - DT: Data type (float or double)
 
-
-
 --- Legal stuff ---
 
 This program is free software. It comes without any warranty, to
@@ -23,13 +21,9 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 
 
 
+#pragma once
 #if ! defined (hiir_StageProc_HEADER_INCLUDED)
 #define hiir_StageProc_HEADER_INCLUDED
-
-#if defined (_MSC_VER)
-	#pragma once
-	#pragma warning (4 : 4250) // "Inherits via dominance."
-#endif
 
 
 

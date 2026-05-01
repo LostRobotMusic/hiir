@@ -21,13 +21,9 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 
 
 
+#pragma once
 #if ! defined (hiir_PhaseHalfPi3dnow_HEADER_INCLUDED)
 #define hiir_PhaseHalfPi3dnow_HEADER_INCLUDED
-
-#if defined (_MSC_VER)
-	#pragma once
-	#pragma warning (4 : 4250) // "Inherits via dominance."
-#endif
 
 
 
@@ -94,10 +90,12 @@ private:
 	static constexpr int _nbr_stages  = (NBR_COEFS + _stage_width-1) / _stage_width;
 	static constexpr int _nbr_phases  = 2;
 
-	typedef	std::array <StageData3dnow, _nbr_stages + 1>	Filter;	// Stage 0 contains only input memory
+	// Stage 0 contains only input memory
+	typedef	std::array <StageData3dnow, _nbr_stages + 1>	Filter;
    typedef  std::array <Filter, _nbr_phases> FilterBiPhase;
 
-	FilterBiPhase  _filter; // Should be the first member (thus easier to align)
+	FilterBiPhase  _filter;
+
 	float          _prev;
 	int            _phase;  // 0 or 1
 

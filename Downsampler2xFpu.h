@@ -3,6 +3,11 @@
         Downsampler2xFpu.h
         Author: Laurent de Soras, 2020
 
+Downsamples the input signal by a factor 2, using the FPU.
+
+Template parameters:
+	- NC: number of coefficients, > 0
+
 --- Legal stuff ---
 
 This program is free software. It comes without any warranty, to

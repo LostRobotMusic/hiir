@@ -37,15 +37,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int 	HalfBand8Avx <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	HalfBand8Avx <NC>::NBR_COEFS;
-template <int NC>
-constexpr double	HalfBand8Avx <NC>::_delay;
-
-
-
 /*
 ==============================================================================
 Name: ctor
@@ -293,11 +284,6 @@ void	HalfBand8Avx <NC>::clear_buffers () noexcept
 
 
 /*\\\ PRIVATE \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC>
-constexpr int	HalfBand8Avx <NC>::_nbr_phases;
 
 
 

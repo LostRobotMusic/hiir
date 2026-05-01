@@ -40,15 +40,6 @@ namespace hiir
 
 
 
-template <int NC, typename DT, int NCHN>
-constexpr int 	PhaseHalfPiTpl <NC, DT, NCHN>::_nbr_chn;
-template <int NC, typename DT, int NCHN>
-constexpr int 	PhaseHalfPiTpl <NC, DT, NCHN>::NBR_COEFS;
-template <int NC, typename DT, int NCHN>
-constexpr double	PhaseHalfPiTpl <NC, DT, NCHN>::_delay;
-
-
-
 /*
 ==============================================================================
 Name: set_coefs
@@ -209,11 +200,6 @@ void	PhaseHalfPiTpl <NC, DT, NCHN>::clear_buffers () noexcept
 
 
 /*\\\ PRIVATE \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC, typename DT, int NCHN>
-constexpr int	PhaseHalfPiTpl <NC, DT, NCHN>::_nbr_phases;
 
 
 

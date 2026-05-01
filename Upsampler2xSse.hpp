@@ -39,13 +39,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int 	Upsampler2xSse <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	Upsampler2xSse <NC>::NBR_COEFS;
-
-
-
 /*
 ==============================================================================
 Name: ctor
@@ -213,13 +206,6 @@ void	Upsampler2xSse <NC>::clear_buffers () noexcept
 
 
 /*\\\ PRIVATE \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC>
-constexpr int	Upsampler2xSse <NC>::_stage_width;
-template <int NC>
-constexpr int	Upsampler2xSse <NC>::_nbr_stages;
 
 
 
