@@ -38,15 +38,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int 	PhaseHalfPiNeon <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	PhaseHalfPiNeon <NC>::NBR_COEFS;
-template <int NC>
-constexpr double	PhaseHalfPiNeon <NC>::_delay;
-
-
-
 /*
 ==============================================================================
 Name: ctor
@@ -226,17 +217,6 @@ void	PhaseHalfPiNeon <NC>::clear_buffers () noexcept
 
 
 /*\\\ PRIVATE \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC>
-constexpr int	PhaseHalfPiNeon <NC>::_stage_width;
-template <int NC>
-constexpr int	PhaseHalfPiNeon <NC>::_nbr_stages;
-template <int NC>
-constexpr int	PhaseHalfPiNeon <NC>::_nbr_phases;
-template <int NC>
-constexpr int	PhaseHalfPiNeon <NC>::_coef_shift;
 
 
 

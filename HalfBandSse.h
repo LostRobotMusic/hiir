@@ -127,6 +127,7 @@ private:
 	// Should be the first member (thus easier to align)
 	alignas (16) FilterBiPhase
 	               _filter;
+
 	float          _prev;
 	int            _phase;  // 0 or 1
 

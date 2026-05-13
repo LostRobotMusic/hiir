@@ -45,15 +45,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int 	HalfBandSse <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	HalfBandSse <NC>::NBR_COEFS;
-template <int NC>
-constexpr double	HalfBandSse <NC>::_delay;
-
-
-
 /*
 ==============================================================================
 Name: ctor
@@ -362,17 +353,6 @@ void	HalfBandSse <NC>::clear_buffers () noexcept
 
 
 /*\\\ PRIVATE \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC>
-constexpr int	HalfBandSse <NC>::_stage_width;
-template <int NC>
-constexpr int	HalfBandSse <NC>::_nbr_stages;
-template <int NC>
-constexpr int	HalfBandSse <NC>::_nbr_phases;
-template <int NC>
-constexpr int	HalfBandSse <NC>::_coef_shift;
 
 
 

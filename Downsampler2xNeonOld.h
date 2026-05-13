@@ -3,7 +3,7 @@
         Downsampler2xNeonOld.h
         Author: Laurent de Soras, 2016
 
-Downsamples by a factor 2 the input signal, using NEON instruction set.
+Downsamples the input signal by a factor 2, using NEON instruction set.
 
 This object must be aligned on a 16-byte boundary!
 
@@ -29,16 +29,14 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 #if ! defined (hiir_Downsampler2xNeonOld_HEADER_INCLUDED)
 #define hiir_Downsampler2xNeonOld_HEADER_INCLUDED
 
-#if defined (_MSC_VER)
-	#pragma warning (4 : 4250)
-#endif
-
 
 
 /*\\\ INCLUDE FILES \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
 
 #include "hiir/def.h"
 #include "hiir/StageDataNeonV4.h"
+
+#include <arm_neon.h>
 
 #include <array>
 

@@ -3,7 +3,7 @@
         Upsampler2x3dnow.h
         Author: Laurent de Soras, 2005
 
-Upsamples by a factor 2 the input signal, using 3DNow! instruction set.
+Upsamples the input signal by a factor 2, using 3DNow! instruction set.
 
 Template parameters:
 	- NC: number of coefficients, > 0
@@ -20,13 +20,9 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 
 
 
+#pragma once
 #if ! defined (hiir_Upsampler2x3dnow_HEADER_INCLUDED)
 #define hiir_Upsampler2x3dnow_HEADER_INCLUDED
-
-#if defined (_MSC_VER)
-	#pragma once
-	#pragma warning (4 : 4250) // "Inherits via dominance."
-#endif
 
 
 
@@ -91,9 +87,11 @@ private:
 	static constexpr int _nbr_stages  =
 		(NBR_COEFS + _stage_width - 1) / _stage_width;
 
-	typedef std::array <StageData3dnow, _nbr_stages + 1> Filter; // Stage 0 contains only input memory
+	// Stage 0 contains only input memory
+	typedef std::array <StageData3dnow, _nbr_stages + 1> Filter;
 
-	Filter         _filter;    // Should be the first member (thus easier to align)
+	// Should be the first member (thus easier to align)
+	Filter         _filter;
 
 
 

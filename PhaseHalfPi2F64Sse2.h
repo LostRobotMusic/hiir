@@ -4,7 +4,8 @@
         Author: Laurent de Soras, 2020
 
 From the input signal, generates two signals with a pi/2 phase shift, using
-SSE2 instruction set. Works on vectors of 2 double.
+SSE2 instruction set.
+Works on vectors of 2 double.
 
 This object must be aligned on a 16-byte boundary!
 

@@ -37,15 +37,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int 	HalfBand2F64Sse2 <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	HalfBand2F64Sse2 <NC>::NBR_COEFS;
-template <int NC>
-constexpr double	HalfBand2F64Sse2 <NC>::_delay;
-
-
-
 /*
 ==============================================================================
 Name: ctor
@@ -293,11 +284,6 @@ void	HalfBand2F64Sse2 <NC>::clear_buffers () noexcept
 
 
 /*\\\ PRIVATE \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC>
-constexpr int	HalfBand2F64Sse2 <NC>::_nbr_phases;
 
 
 

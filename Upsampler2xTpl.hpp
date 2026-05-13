@@ -42,13 +42,6 @@ namespace hiir
 
 
 
-template <int NC, typename DT, int NCHN>
-constexpr int 	Upsampler2xTpl <NC, DT, NCHN>::_nbr_chn;
-template <int NC, typename DT, int NCHN>
-constexpr int 	Upsampler2xTpl <NC, DT, NCHN>::NBR_COEFS;
-
-
-
 /*
 ==============================================================================
 Name: set_coefs

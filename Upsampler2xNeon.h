@@ -26,15 +26,13 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 #if ! defined (hiir_Upsampler2xNeon_HEADER_INCLUDED)
 #define hiir_Upsampler2xNeon_HEADER_INCLUDED
 
-#if defined (_MSC_VER)
-	#pragma warning (4 : 4250)
-#endif
-
 
 
 /*\\\ INCLUDE FILES \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
 
 #include "hiir/StageDataNeonV2.h"
+
+#include <arm_neon.h>
 
 #include <array>
 
@@ -97,7 +95,8 @@ private:
 	hiir_FORCEINLINE long
 	               process_block_quad (float out_ptr [], const float in_ptr [], long nbr_spl) noexcept;
 
-	Filter         _filter;		// Should be the first member (thus easier to align)
+	// Should be the first member (thus easier to align)
+	Filter         _filter;
 
 
 

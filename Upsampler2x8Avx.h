@@ -4,8 +4,8 @@
         Ported  Upsampler2x4Sse.h from SSE to AVX by Dario Mambro
         Upsampler2x4Sse.h by Laurent de Soras
 
-Upsamples vectors of 8 float by a factor 2 the input signal, using the AVX
-instruction set.
+Upsamples the input signal by a factor 2, using the AVX instruction set.
+Works on vectors of 8 float.
 
 This object must be aligned on a 32-byte boundary!
 
@@ -27,10 +27,6 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 #pragma once
 #if ! defined (hiir_Upsampler2x8Avx_HEADER_INCLUDED)
 #define hiir_Upsampler2x8Avx_HEADER_INCLUDED
-
-#if defined (_MSC_VER)
-	#pragma warning (4 : 4250)
-#endif
 
 
 
@@ -93,9 +89,11 @@ protected:
 
 private:
 
-	typedef std::array <StageDataAvx, NBR_COEFS + 2> Filter;   // Stages 0 and 1 contain only input memories
+	// Stages 0 and 1 contain only input memories
+	typedef std::array <StageDataAvx, NBR_COEFS + 2> Filter;
 
-	Filter         _filter; // Should be the first member (thus easier to align)
+	// Should be the first member (thus easier to align)
+	Filter         _filter;
 
 
 

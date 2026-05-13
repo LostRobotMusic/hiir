@@ -3,8 +3,8 @@
         Downsampler2x16Avx512.h
         Author: Laurent de Soras, 2020
 
-Downsamples vectors of 16 float by a factor 2 the input signal, using AVX
-instruction set.
+Downsamples the input signal by a factor 2, using AVX-512 instruction set.
+Works on vectors of 16 float.
 
 This object must be aligned on a 64-byte boundary!
 
@@ -26,10 +26,6 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 #pragma once
 #if ! defined (hiir_Downsampler2x16Avx512_HEADER_INCLUDED)
 #define hiir_Downsampler2x16Avx512_HEADER_INCLUDED
-
-#if defined (_MSC_VER)
-	#pragma warning (4 : 4250)
-#endif
 
 
 
@@ -105,7 +101,8 @@ private:
 	// Stages 0 and 1 contain only input memories
 	typedef std::array <StageDataAvx512, NBR_COEFS + 2> Filter;
 
-	Filter         _filter; // Should be the first member (thus easier to align)
+	// Should be the first member (thus easier to align)
+	Filter         _filter;
 
 
 

@@ -25,10 +25,10 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Platform)'=='Win32'" Label="Configuration">
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Platform)'=='x64'" Label="Configuration">
-    <PlatformToolset>v142</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
     <UseDebugLibraries>true</UseDebugLibraries>
@@ -102,18 +102,19 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <WarningLevel>Level3</WarningLevel>
-      <PrecompiledHeader>
-      </PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <DisableSpecificWarnings>4127;4324</DisableSpecificWarnings>
       <!-- EnableEnhancedInstructionSet>AdvancedVectorExtensions</EnableEnhancedInstructionSet -->
       <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;WIN32;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>..</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <EnableParallelCodeGeneration>true</EnableParallelCodeGeneration>
       <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>stdcpp14</LanguageStandard>
+      <LanguageStandard>stdcpp17</LanguageStandard>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
-      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalOptions>/Zc:__cplusplus /Zc:externConstexpr /Zc:lambda /bigobj %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -123,6 +124,8 @@
     <ClInclude Include="def.h" />
     <ClInclude Include="Downsampler2x16Avx512.h" />
     <ClInclude Include="Downsampler2x16Avx512.hpp" />
+    <ClInclude Include="Downsampler2x2F64Neon.h" />
+    <ClInclude Include="Downsampler2x2F64Neon.hpp" />
     <ClInclude Include="Downsampler2x2F64Sse2.h" />
     <ClInclude Include="Downsampler2x2F64Sse2.hpp" />
     <ClInclude Include="Downsampler2x3dnow.h" />
@@ -137,6 +140,8 @@
     <ClInclude Include="Downsampler2x8Avx.hpp" />
     <ClInclude Include="Downsampler2x8F64Avx512.h" />
     <ClInclude Include="Downsampler2x8F64Avx512.hpp" />
+    <ClInclude Include="Downsampler2xF64Neon.h" />
+    <ClInclude Include="Downsampler2xF64Neon.hpp" />
     <ClInclude Include="Downsampler2xF64Sse2.h" />
     <ClInclude Include="Downsampler2xF64Sse2.hpp" />
     <ClInclude Include="Downsampler2xFpu.h" />
@@ -157,6 +162,8 @@
     <ClInclude Include="fnc_neon.hpp" />
     <ClInclude Include="HalfBand16Avx512.h" />
     <ClInclude Include="HalfBand16Avx512.hpp" />
+    <ClInclude Include="HalfBand2F64Neon.h" />
+    <ClInclude Include="HalfBand2F64Neon.hpp" />
     <ClInclude Include="HalfBand2F64Sse2.h" />
     <ClInclude Include="HalfBand2F64Sse2.hpp" />
     <ClInclude Include="HalfBand4F64Avx.h" />
@@ -170,6 +177,8 @@
     <ClInclude Include="HalfBand8F64Avx512.h" />
     <ClInclude Include="HalfBand8F64Avx512.hpp" />
     <ClInclude Include="HalfBandF64Fpu.h" />
+    <ClInclude Include="HalfBandF64Neon.h" />
+    <ClInclude Include="HalfBandF64Neon.hpp" />
     <ClInclude Include="HalfBandF64Sse2.h" />
     <ClInclude Include="HalfBandF64Sse2.hpp" />
     <ClInclude Include="HalfBandFpu.h" />
@@ -181,6 +190,8 @@
     <ClInclude Include="HalfBandTpl.hpp" />
     <ClInclude Include="PhaseHalfPi16Avx512.h" />
     <ClInclude Include="PhaseHalfPi16Avx512.hpp" />
+    <ClInclude Include="PhaseHalfPi2F64Neon.h" />
+    <ClInclude Include="PhaseHalfPi2F64Neon.hpp" />
     <ClInclude Include="PhaseHalfPi2F64Sse2.h" />
     <ClInclude Include="PhaseHalfPi2F64Sse2.hpp" />
     <ClInclude Include="PhaseHalfPi3dnow.h" />
@@ -195,6 +206,8 @@
     <ClInclude Include="PhaseHalfPi8Avx.hpp" />
     <ClInclude Include="PhaseHalfPi8F64Avx512.h" />
     <ClInclude Include="PhaseHalfPi8F64Avx512.hpp" />
+    <ClInclude Include="PhaseHalfPiF64Neon.h" />
+    <ClInclude Include="PhaseHalfPiF64Neon.hpp" />
     <ClInclude Include="PhaseHalfPiF64Sse2.h" />
     <ClInclude Include="PhaseHalfPiF64Sse2.hpp" />
     <ClInclude Include="PhaseHalfPiFpu.h" />
@@ -211,6 +224,7 @@
     <ClInclude Include="StageDataAvx512.h" />
     <ClInclude Include="StageDataF64Avx.h" />
     <ClInclude Include="StageDataF64Avx512.h" />
+    <ClInclude Include="StageDataF64Neon.h" />
     <ClInclude Include="StageDataTpl.h" />
     <ClInclude Include="StageDataNeonV2.h" />
     <ClInclude Include="StageDataNeonV4.h" />
@@ -218,6 +232,8 @@
     <ClInclude Include="StageDataF64Sse2.h" />
     <ClInclude Include="StageProc16Avx512.h" />
     <ClInclude Include="StageProc16Avx512.hpp" />
+    <ClInclude Include="StageProc2F64Neon.h" />
+    <ClInclude Include="StageProc2F64Neon.hpp" />
     <ClInclude Include="StageProc2F64Sse2.h" />
     <ClInclude Include="StageProc2F64Sse2.hpp" />
     <ClInclude Include="StageProc3dnow.h" />
@@ -232,6 +248,8 @@
     <ClInclude Include="StageProc8Avx.hpp" />
     <ClInclude Include="StageProc8F64Avx512.h" />
     <ClInclude Include="StageProc8F64Avx512.hpp" />
+    <ClInclude Include="StageProcF64Neon.h" />
+    <ClInclude Include="StageProcF64Neon.hpp" />
     <ClInclude Include="StageProcF64Sse2.h" />
     <ClInclude Include="StageProcF64Sse2.hpp" />
     <ClInclude Include="StageProcTpl.h" />
@@ -277,6 +295,8 @@
     <ClInclude Include="test\TimerAccurate.hpp" />
     <ClInclude Include="Upsampler2x16Avx512.h" />
     <ClInclude Include="Upsampler2x16Avx512.hpp" />
+    <ClInclude Include="Upsampler2x2F64Neon.h" />
+    <ClInclude Include="Upsampler2x2F64Neon.hpp" />
     <ClInclude Include="Upsampler2x2F64Sse2.h" />
     <ClInclude Include="Upsampler2x2F64Sse2.hpp" />
     <ClInclude Include="Upsampler2x3dnow.h" />
@@ -291,6 +311,8 @@
     <ClInclude Include="Upsampler2x8Avx.hpp" />
     <ClInclude Include="Upsampler2x8F64Avx512.h" />
     <ClInclude Include="Upsampler2x8F64Avx512.hpp" />
+    <ClInclude Include="Upsampler2xF64Neon.h" />
+    <ClInclude Include="Upsampler2xF64Neon.hpp" />
     <ClInclude Include="Upsampler2xF64Sse2.h" />
     <ClInclude Include="Upsampler2xF64Sse2.hpp" />
     <ClInclude Include="Upsampler2xFpu.h" />

@@ -63,6 +63,7 @@ public:
 	               PhaseHalfPiF64Sse2 () noexcept;
 	               PhaseHalfPiF64Sse2 (const PhaseHalfPiF64Sse2 <NC> &other) = default;
 	               PhaseHalfPiF64Sse2 (PhaseHalfPiF64Sse2 <NC> &&other)      = default;
+	               ~PhaseHalfPiF64Sse2 ()                                    = default;
 
 	PhaseHalfPiF64Sse2 <NC> &
 	               operator = (const PhaseHalfPiF64Sse2 <NC> &other) = default;

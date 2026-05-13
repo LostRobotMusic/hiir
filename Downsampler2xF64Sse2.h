@@ -3,6 +3,13 @@
         Downsampler2xF64Sse2.h
         Author: Laurent de Soras, 2020
 
+Downsamples the input signal by a factor 2, using SSE2 instruction set.
+
+This object must be aligned on a 16-byte boundary!
+
+Template parameters:
+	- NC: number of coefficients, > 0
+
 --- Legal stuff ---
 
 This program is free software. It comes without any warranty, to
@@ -55,6 +62,7 @@ public:
 	               Downsampler2xF64Sse2 () noexcept;
 	               Downsampler2xF64Sse2 (const Downsampler2xF64Sse2 <NC> &other) = default;
 	               Downsampler2xF64Sse2 (Downsampler2xF64Sse2 <NC> &&other)      = default;
+	               ~Downsampler2xF64Sse2 ()                            = default;
 
 	Downsampler2xF64Sse2 <NC> &
 	               operator = (const Downsampler2xF64Sse2 <NC> &other) = default;
@@ -103,7 +111,8 @@ private:
 	// Stage 0 contains only input memory
 	typedef std::array <StageDataF64Sse2, _nbr_stages + 1> Filter;
 
-	Filter         _filter;		// Should be the first member (thus easier to align)
+	// Should be the first member (thus easier to align)
+	Filter         _filter;
 
 
 

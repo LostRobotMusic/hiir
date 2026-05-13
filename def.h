@@ -15,13 +15,9 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 
 
 
+#pragma once
 #if ! defined (hiir_def_HEADER_INCLUDED)
 #define hiir_def_HEADER_INCLUDED
-
-#if defined (_MSC_VER)
-	#pragma once
-	#pragma warning (4 : 4250) // "Inherits via dominance."
-#endif
 
 
 
@@ -48,6 +44,17 @@ namespace hiir
 	#define hiir_ARCHI	hiir_ARCHI_PPC
 #else
 	#define hiir_ARCHI	hiir_ARCHI_OTHER
+#endif
+
+// Native word size, in power of 2 bits
+#if defined (_WIN64) || defined (_M_IA64) || defined (__64BIT__) || defined (__amd64__) || defined (__x86_64__) || defined (__aarch64__) || defined (__arm64__) || defined (__arm64)
+	#define hiir_WORD_SIZE_L2      (6)
+	#define hiir_WORD_SIZE        (64)
+	#define hiir_WORD_SIZE_BYTE    (8)
+#else
+	#define hiir_WORD_SIZE_L2      (5)
+	#define hiir_WORD_SIZE        (32)
+	#define hiir_WORD_SIZE_BYTE    (4)
 #endif
 
 // Inlining

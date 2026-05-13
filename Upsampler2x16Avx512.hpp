@@ -37,13 +37,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int 	Upsampler2x16Avx512 <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	Upsampler2x16Avx512 <NC>::NBR_COEFS;
-
-
-
 /*
 ==============================================================================
 Name: ctor

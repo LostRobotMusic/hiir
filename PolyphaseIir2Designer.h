@@ -59,13 +59,9 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 
 
 
+#pragma once
 #if ! defined (hiir_PolyphaseIir2Designer_HEADER_INCLUDED)
 #define hiir_PolyphaseIir2Designer_HEADER_INCLUDED
-
-#if defined (_MSC_VER)
-	#pragma once
-	#pragma warning (4 : 4250) // "Inherits via dominance."
-#endif
 
 
 
@@ -177,18 +173,6 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 
 
 
-#if defined (_MSC_VER)
-	#pragma warning (1 : 4130) // "'operator' : logical operation on address of string constant"
-	#pragma warning (1 : 4223) // "nonstandard extension used : non-lvalue array converted to pointer"
-	#pragma warning (1 : 4705) // "statement has no effect"
-	#pragma warning (1 : 4706) // "assignment within conditional expression"
-	#pragma warning (4 : 4786) // "identifier was truncated to '255' characters in the debug information"
-	#pragma warning (4 : 4800) // "forcing value to bool 'true' or 'false' (performance warning)"
-	#pragma warning (4 : 4355) // "'this' : used in base member initializer list"
-#endif
-
-
-
 /*\\\ INCLUDE FILES \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
 
 #include "hiir/def.h"
@@ -219,7 +203,6 @@ Description:
 	Finds the minimum number of coefficients for a given filter specification
 Input parameters:
 	- attenuation: stopband attenuation, dB. > 0.
-
 	- transition: normalized transition bandwith (% relative to Fs).
 		Range ]0 ; 1/2[
 Returns: Number of coefficients, > 0
@@ -321,16 +304,13 @@ inline int	PolyphaseIir2Designer::compute_coefs (double coef_arr [], double atte
 
 
 /*
-
 ==============================================================================
 Name: compute_coefs_spec_order_tbw
 Description:
 	Computes coefficients for a half-band polyphase IIR filter, function of a
-
 	given transition bandwidth and desired filter order. Bandstop attenuation
 	is set to the maximum value for these constraints.
 Input parameters:
-
 	- nbr_coefs: Number of desired coefficients. > 0.
 	- transition: normalized transition bandwith (% relative to Fs).
 		Range ]0 ; 1/2[
@@ -367,7 +347,6 @@ Name: compute_coefs_spec_order_gdly
 Description:
 	Computes the coefficients for a half-band polyphase IIR filter by
 	specifying a phase delay and the desired filter order.
-
 	It is also possible to specify the allowed ranges for attenuation and
 	transition bandwidth.
 	Phase delay range is constrained by the filter order and the measurement
@@ -396,7 +375,6 @@ Output parameters:
 		coefficients.
 Input/output parameters:
 	- attenuation_ptr: if the function succeeds and attenuation_ptr is not 0,
-
 		the attenuation in dB for the designed filter is written on pointed
 		location.
 	- transition_ptr: if the function succeeds and transition_ptr is not 0,
@@ -426,63 +404,46 @@ inline PolyphaseIir2Designer::ResCode	PolyphaseIir2Designer::compute_coefs_spec_
 /*
 ==============================================================================
 Name: compute_coefs_spec_order_gdly
-
 Description:
 	Computes the coefficients for a half-band polyphase IIR filter by
 	specifying a group delay and the desired filter order.
-
 	It is also possible to specify the allowed ranges for attenuation and
 	transition bandwidth.
-
 	Group delay range is constrained by the filter order and the measurement
-
 	frequency, so the function may fail if the requirement cannot be met.
 	Important note: the downsampler classes introduce an *advance* of 1/2
 	output sample (half rate, so that's 1 input sample full rate). You have to
 	take that into account if you're targetting the downsamplers by adding 1.0
-
 	to the group_delay value.
 Input parameters:
 	- nbr_coefs: Number of desired coefficients. > 0.
-
 	- group_delay: required group delay in samples. The group delay is measured
-
 		at f_rel, and is reached within +/-prec samples. > 0.
 	- f_rel: Normalised relative frequency for the group delay measurement.
 		Range is [0 ; 1[, where 1/2 is the Nyquist frequency for a full-rate
 		(not decimated) filter.
 	- prec: Precision of the group delay requirement, in samples. > 0.
-
 	- atten_lb: Lower bound for the stopband attenuation, in dB.
 		Range ]0 ; atten_ub[
 	- atten_ub: Upper bound for the stopband attenuation, in dB. > atten_lb.
-
 	- trans_lb: Lower bound for the normalized transition bandwidth (relative
 		to the sampling rate). Range ]0 ; trans_ub[
 	- trans_ub: Upper bound for the normalized transition bandwidth (relative
-
 		to the sampling rate). Range ]trans_lb ; 1/2[
 Output parameters:
 	- coef_arr: Coefficient list, must be large enough to store all the
-
 		coefficients.
 Input/output parameters:
-
 	- attenuation_ptr: if the function succeeds and attenuation_ptr is not 0,
-
 		the attenuation in dB for the designed filter is written on pointed
 		location.
 	- transition_ptr: if the function succeeds and transition_ptr is not 0,
-
 		the normalized transition bandwidth is written there.
 Returns:
-
 	- 0 on success,
-
 	- Negative number on failure, mainly because the constraints are too tight
 		or the requirements unreachable. In this case, the output parameters
 		should be considered as invalid.
-
 Throws: Nothing
 ==============================================================================
 */
@@ -509,7 +470,6 @@ Description:
 	The delay is given for a constant sampling rate between input and output.
 Input parameters:
 	- coef_arr: filter coefficient, as given by the designing functions.
-
 	- nbr_coefs: Number of filter coefficients. > 0.
 	- f_fs: frequency relative to the sampling rate, [0 ; 0.5].
 	- ph_flag: set if filter is used in pi/2-phaser mode, in the form
@@ -559,10 +519,8 @@ inline double	PolyphaseIir2Designer::compute_phase_delay (const double coef_arr 
 ==============================================================================
 Name: compute_group_delay
 Description:
-
 	Computes the group delay introduced by a complete filter at a specified
 	frequency.
-
 	The delay is given for a constant sampling rate between input and output.
 	Note that the result is accurate only in the passband, where A0 and A1
 	outputs of are almost equal.
@@ -614,7 +572,6 @@ Input parameters:
 Returns:
 	The phase delay in samples, positive when ph_flag is false, negative in
 	phaser mode.
-
 Throws: Nothing
 ==============================================================================
 */
@@ -655,7 +612,6 @@ Description:
 	The delay is given for a constant sampling rate between input and output.
 	To compute the group delay of a complete filter, add the group delays
 	of all the units in A0 (z).
-
 Input parameters:
 	- a: coefficient for the cell, [0 ; 1[
 	- f_fs: frequency relative to the sampling rate, [0 ; 0.5].

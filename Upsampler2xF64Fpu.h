@@ -3,6 +3,11 @@
         Upsampler2xF64Fpu.h
         Author: Laurent de Soras, 2020
 
+Upsamples by a factor 2 the input signal.
+
+Template parameters:
+	- NC: number of coefficients, > 0
+
 --- Legal stuff ---
 
 This program is free software. It comes without any warranty, to

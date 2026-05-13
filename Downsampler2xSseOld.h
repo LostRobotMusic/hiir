@@ -3,7 +3,7 @@
         Downsampler2xSseOld.h
         Author: Laurent de Soras, 2005
 
-Downsamples by a factor 2 the input signal, using SSE instruction set.
+Downsamples the input signal by a factor 2, using SSE instruction set.
 
 This object must be aligned on a 16-byte boundary!
 
@@ -25,13 +25,9 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 
 
 
+#pragma once
 #if ! defined (hiir_Downsampler2xSseOld_HEADER_INCLUDED)
 #define hiir_Downsampler2xSseOld_HEADER_INCLUDED
-
-#if defined (_MSC_VER)
-	#pragma once
-	#pragma warning (4 : 4250) // "Inherits via dominance."
-#endif
 
 
 
@@ -39,6 +35,8 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 
 #include "hiir/def.h"
 #include "hiir/StageDataSse.h"
+
+#include <xmmintrin.h>
 
 #include <array>
 

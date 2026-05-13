@@ -43,6 +43,15 @@ hiir_FORCEINLINE void         storeu (float *ptr, float32x4_t x) noexcept;
 hiir_FORCEINLINE void         storea (float *ptr, float32x2_t x) noexcept;
 hiir_FORCEINLINE void         storeu (float *ptr, float32x2_t x) noexcept;
 
+#if hiir_WORD_SIZE == 64
+
+hiir_FORCEINLINE float64x2_t  load2f64a (const double *ptr) noexcept;
+hiir_FORCEINLINE float64x2_t  load2f64u (const double *ptr) noexcept;
+hiir_FORCEINLINE void         storea (double *ptr, float64x2_t x) noexcept;
+hiir_FORCEINLINE void         storeu (double *ptr, float64x2_t x) noexcept;
+
+#endif // hiir_WORD_SIZE
+
 
 
 }  // namespace hiir

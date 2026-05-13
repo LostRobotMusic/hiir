@@ -38,15 +38,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int 	Downsampler2x2F64Sse2 <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	Downsampler2x2F64Sse2 <NC>::NBR_COEFS;
-template <int NC>
-constexpr double	Downsampler2x2F64Sse2 <NC>::_delay;
-
-
-
 /*
 ==============================================================================
 Name: ctor

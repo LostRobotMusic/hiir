@@ -37,15 +37,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int 	PhaseHalfPi4F64Avx <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	PhaseHalfPi4F64Avx <NC>::NBR_COEFS;
-template <int NC>
-constexpr double	PhaseHalfPi4F64Avx <NC>::_delay;
-
-
-
 /*
 ==============================================================================
 Name: ctor
@@ -241,11 +232,6 @@ void	PhaseHalfPi4F64Avx <NC>::clear_buffers () noexcept
 
 
 /*\\\ PRIVATE \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC>
-constexpr int	PhaseHalfPi4F64Avx <NC>::_nbr_phases;
 
 
 

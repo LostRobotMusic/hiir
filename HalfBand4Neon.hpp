@@ -38,15 +38,6 @@ namespace hiir
 
 
 
-template <int NC>
-constexpr int 	HalfBand4Neon <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	HalfBand4Neon <NC>::NBR_COEFS;
-template <int NC>
-constexpr double	HalfBand4Neon <NC>::_delay;
-
-
-
 /*
 ==============================================================================
 Name: ctor
@@ -294,11 +285,6 @@ void	HalfBand4Neon <NC>::clear_buffers () noexcept
 
 
 /*\\\ PRIVATE \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC>
-constexpr int	HalfBand4Neon <NC>::_nbr_phases;
 
 
 

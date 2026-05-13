@@ -47,20 +47,11 @@ namespace hiir
 
 
 
-static const float	Downsampler2x3dnow_half [2] = { 0.5f, 0.5f };
+static constexpr float	Downsampler2x3dnow_half [2] = { 0.5f, 0.5f };
 
 
 
 /*\\\ PUBLIC \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC>
-constexpr int 	Downsampler2x3dnow <NC>::_nbr_chn;
-template <int NC>
-constexpr int 	Downsampler2x3dnow <NC>::NBR_COEFS;
-template <int NC>
-constexpr double	Downsampler2x3dnow <NC>::_delay;
 
 
 
@@ -468,13 +459,6 @@ void	Downsampler2x3dnow <NC>::clear_buffers () noexcept
 
 
 /*\\\ PRIVATE \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
-
-
-
-template <int NC>
-constexpr int	Downsampler2x3dnow <NC>::_stage_width;
-template <int NC>
-constexpr int	Downsampler2x3dnow <NC>::_nbr_stages;
 
 
 
